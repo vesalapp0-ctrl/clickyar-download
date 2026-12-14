@@ -1,0 +1,28 @@
+name: Build installer
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: "30 3 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install PySide6 cryptography pyinstaller
+      - run: Set-Content -Path version.txt -Value "1.0.${{ github.run_number }}"
+      - run: pyinstaller --noconfirm --windowed --name clickyar --icon clickyar.ico --add-data "clickyar.ico;." --add-data "version.txt;." --add-data "NOTICE.txt;." http_browser.py
+      - run: choco install innosetup -y --no-progress
+      - run: '& "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" installer.iss'
+      - run: gh release create "v1.0.${{ github.run_number }}" output/clickyarSetup.exe --title "clickyar 1.0.${{ github.run_number }}" --notes "Windows installer" --repo vesalapp0-ctrl/clickyar-download
+        env:
+          GH_TOKEN: ${{ secrets.RELEASE_TOKEN }}

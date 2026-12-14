@@ -1,0 +1,8 @@
+clickyar uses the following open source components:
+
+- Qt and PySide6 (Qt for Python), used under the GNU LGPL v3.
+  https://www.gnu.org/licenses/lgpl-3.0.html   https://code.qt.io/cgit/pyside/pyside-setup.git/
+  The Qt libraries are shipped as separate files and may be replaced by the user.
+- Chromium (inside Qt WebEngine): https://www.chromium.org
+- cryptography (Apache 2.0 / BSD): https://github.com/pyca/cryptography
+- Python: https://www.python.org
